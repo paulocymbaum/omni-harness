@@ -13,9 +13,9 @@ import { rankToTop } from './rank.mjs';
 const EPIC_ID = '_epic';
 export { epicDescription } from './epic-description.mjs';
 
-/** Labels de pendência dos documentos: { add, remove } conforme BRD e fluxo estejam prontos. */
+/** Labels de pendência dos documentos: { add, remove } conforme BRD, TRD e fluxo estejam prontos. */
 function pendingLabelsFor(docs) {
-  const pairs = [['brd', docs.brd], ['fluxo', docs.fluxo]];
+  const pairs = [['brd', docs.brd], ['trd', docs.trd], ['fluxo', docs.fluxo]];
   return {
     add: pairs.filter(([, d]) => d.state !== 'ready').map(([k]) => PENDING_LABELS[k]),
     remove: pairs.filter(([, d]) => d.state === 'ready').map(([k]) => PENDING_LABELS[k]),

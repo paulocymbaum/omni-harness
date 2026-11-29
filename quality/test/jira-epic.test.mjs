@@ -38,7 +38,7 @@ function setup(mutate = (b) => b) {
 
 test('épico: descrição traz TODA a definição do backlog (campos, tarefas, deps, motivo, gates, extras)', () => {
   const vazio = { state: 'missing', file: 'x.md', findings: [] };
-  const text = epicDescription(BACKLOG(), null, { brd: vazio, fluxo: vazio, images: [] });
+  const text = epicDescription(BACKLOG(), null, { brd: vazio, trd: vazio, fluxo: vazio, images: [] });
   for (const trecho of ['Feature: feature-x', 'Versão: 2026-11-14', 'Categorias: creator', 'FX-002 — Tela (depende de: FX-001)', 'Motivo de bloqueio: aguarda decisão do usuário', 'EG-1 (command): node --test a.test.mjs', '"dono": "time-creator"', 'Ambiente local não definido']) {
     assert.ok(text.includes(trecho), `faltou: ${trecho}`);
   }

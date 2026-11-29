@@ -12,7 +12,7 @@ O motor de qualidade é determinístico e o mesmo em qualquer IDE/agente: `node 
 4. Tipagem forte, organização por domínio, baixo acoplamento, legibilidade.
 5. Centralize regras e enums; evite hardcode espalhado.
 6. Nunca exponha dado sensível (CPF/CNPJ, token, credencial) em código, log, card ou commit.
-7. Documente decisões arquiteturais no doc do domínio (`docs/`).
+7. Documente decisões arquiteturais como ADR (`node quality/delivery/adr.mjs` → `docs/decisions/`) e o restante no doc do domínio (`docs/`).
 
 ## 2. Estado atual
 

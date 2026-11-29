@@ -66,7 +66,7 @@ function init(dir, args) {
   });
   console.log(`backlog.json criado em ${dir}`);
   const drafts = scaffoldDocs(dir, path.basename(dir));
-  if (drafts.length) console.log(`Rascunhos para preencher (BRD e fluxo do usuário vão no épico do Jira): ${drafts.join(', ')}`);
+  if (drafts.length) console.log(`Rascunhos para preencher (BRD, TRD e fluxo do usuário vão no épico do Jira): ${drafts.join(', ')}`);
   if (featureSlug) console.log(`Feature: ${featureSlug}`);
   if (version) console.log(`Versão: ${version}`);
   if (categories.length) console.log(`Categorias: ${categories.join(', ')}`);

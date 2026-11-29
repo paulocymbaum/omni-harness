@@ -1,6 +1,6 @@
 ---
 titulo: Entrega em ciclo (backlog.json)
-atualizado: 2026-11-21
+atualizado: 2026-11-28
 fontes: [.claude/skills/entrega-em-ciclo/SKILL.md, quality/delivery/backlog.mjs, quality/delivery/eval.mjs, quality/delivery/integridade.mjs, quality/delivery/validate-testes.mjs, quality/delivery/guarda-backlog.mjs, quality/delivery/guarda-entrega.mjs, quality/delivery/compactar-entregas.mjs, quality/delivery/homologacao.mjs, quality/delivery/overflow-roadmap.mjs, quality/delivery/feature-docs.mjs, quality/delivery/test-hygiene.mjs, quality/delivery/handoff.mjs, .claude/rules/backlog-e-gates.md, docs/entregas/2026-10-01-harness-entrega-em-ciclo]
 ---
 
@@ -27,14 +27,15 @@ Skill [`entrega-em-ciclo`](../../.claude/skills/entrega-em-ciclo/SKILL.md), exec
 | `handoff.mjs` (+ hook `SubagentStop`) | Valida e grava o bloco HANDOFF de cada subagente em `docs/entregas/<slug>/handoffs/` |
 | `compactar-entregas.mjs` | Ao fechar: arquiva e gera `SUMMARY.md` |
 | `homologacao.mjs` | Homologação Docker local: `em_homologacao` → Homologation → aprovado (Production) / reprovado (In Progress) → `--deploy` (Done) |
+| `quality/delivery/adr.mjs` | ADRs numerados e permanentes em `docs/decisions/` (fora da entrega): `novo` (nasce PROPOSTA), `status` (DECIDIDA pelo usuário; SUPERADA exige `--superada-por`), `listar`. Decisão só PROPOSTA não é implementada |
 | `overflow-roadmap.mjs`, `feature-docs.mjs`, `test-hygiene.mjs`, `lib.mjs`, `jira-mirror.mjs` | Roadmap vivo, docs de feature, higiene de testes, biblioteca comum e espelho Jira |
-| `docs/entregas/<slug>/` | `backlog.json`, `specs/<ID>.md` (Status: ready), `eval-gates.json`, `evidencias/`, `eval-report.json/md`, `handoffs/`, `brd.md`, `fluxo-usuario.md`, `homologacao.md`, `entrega.md`, `SUMMARY.md` |
+| `docs/entregas/<slug>/` | `backlog.json`, `specs/<ID>.md` (Status: ready), `eval-gates.json`, `evidencias/`, `eval-report.json/md`, `handoffs/`, `brd.md`, `trd.md`, `fluxo-usuario.md`, `homologacao.md`, `entrega.md`, `SUMMARY.md` |
 
 ## Exemplo SaaS passo a passo (fases)
 
 ```mermaid
 flowchart TD
-  F0["Fase 0: backlog.mjs init + backlog.json<br/>+ brd.md/fluxo-usuario.md + épico Jira"] --> A["Fase A: investigador-de-spec<br/>specs/<ID>.md → Status: ready"]
+  F0["Fase 0: backlog.mjs init + backlog.json<br/>+ brd.md/trd.md/fluxo-usuario.md + épico Jira"] --> A["Fase A: investigador-de-spec<br/>specs/<ID>.md → Status: ready"]
   A --> PAUSE["PARA: apresenta plano e specs<br/>espera instrução explícita do usuário"]
   PAUSE --> B["Fase B: prova de falha<br/>eval.mjs <dir> <ID> --baseline"]
   B -- "algum gate passa" --> A

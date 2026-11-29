@@ -1,10 +1,10 @@
 // Regras de nomenclatura dos itens do Jira (documento: docs/jira/regras-de-epicos-e-cards.md).
 //   Épico  → summary = título da feature (sem id de backlog, sem data, sem prefixo), até 120 caracteres
 //   Card   → summary = "<ID> — <título da tarefa>", até 200 caracteres
-//   Labels → feature-<slug> · versao-<tag> · categorias · spec-pendente · brd-pendente · fluxo-pendente
+//   Labels → feature-<slug> · versao-<tag> · categorias · spec-pendente · brd-pendente · trd-pendente · fluxo-pendente
 export const EPIC_SUMMARY_MAX = 120;
 export const CARD_SUMMARY_MAX = 200;
-export const PENDING_LABELS = { spec: 'spec-pendente', brd: 'brd-pendente', fluxo: 'fluxo-pendente' };
+export const PENDING_LABELS = { spec: 'spec-pendente', brd: 'brd-pendente', trd: 'trd-pendente', fluxo: 'fluxo-pendente' };
 
 const collapse = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 export const clip = (text, max) => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);

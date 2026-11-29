@@ -36,6 +36,7 @@ function entrega({ status = ['done', 'done'], homologacao = true, docs = true } 
   fs.writeFileSync(up, '#!/bin/sh\n');
   if (docs) {
     fs.writeFileSync(path.join(dir, 'brd.md'), '# BRD\nStatus: ready\n\n## Regras\n- RN-01 só business cria post\n');
+    fs.writeFileSync(path.join(dir, 'trd.md'), '# TRD\nStatus: ready\n\n## Requisitos técnicos\n- RT-01 regra técnica\n');
     fs.writeFileSync(path.join(dir, 'fluxo-usuario.md'), '# Exemplo SaaS\nStatus: ready\n\n1. Abrir a área business\n');
   }
   const backlog = {
@@ -198,6 +199,7 @@ test('sem BRD ou fluxo do usuário prontos NÃO homologa, e diz qual está ausen
   const ausentes = run(['homologar', e.dir]);
   assert.equal(ausentes.code, 1);
   assert.match(ausentes.err, /BRD ausente: brd\.md/);
+  assert.match(ausentes.err, /TRD ausente: trd\.md/);
   assert.match(ausentes.err, /fluxo do usuário ausente: fluxo-usuario\.md/);
   fs.writeFileSync(path.join(e.dir, 'brd.md'), '# BRD\nStatus: draft\n\nrascunho\n');
   fs.writeFileSync(path.join(e.dir, 'fluxo-usuario.md'), '# Exemplo SaaS\nStatus: ready\n\nfalar com maria.silva@empresa.com.br\n');
