@@ -33,6 +33,21 @@ const campo = (frontmatter, nome) => {
   return m ? m[1].trim() : '';
 };
 
+/** Description do frontmatter, desdobrando bloco YAML (>- / |) em uma linha só. */
+export function descriptionOf(frontmatter) {
+  const linhas = frontmatter.split('\n');
+  const inicio = linhas.findIndex((l) => /^description:\s*/.test(l));
+  if (inicio === -1) return '';
+  const primeira = linhas[inicio].replace(/^description:\s*/, '').trim();
+  if (!/^[>|][-+0-9]*$/.test(primeira)) return primeira;
+  const partes = [];
+  for (let i = inicio + 1; i < linhas.length; i++) {
+    if (!/^\s+\S/.test(linhas[i])) break;
+    partes.push(linhas[i].trim());
+  }
+  return partes.join(' ');
+}
+
 const primeiraFrase = (texto, max = 110) => {
   const frase = String(texto ?? '').split(/(?<=\.)\s/)[0] ?? '';
   return frase.length > max ? `${frase.slice(0, max - 1)}…` : frase;
@@ -55,7 +70,7 @@ function generateIndex(root) {
       try { return fs.readFileSync(path.join(skillsDir, tema, 'SKILL.md'), 'utf8').split('---')[1] ?? ''; } catch { return ''; }
     })();
     const marca = overlaySkills.includes(tema) ? ' *(overlay)*' : '';
-    return `| ${tema}${marca} | ${primeiraFrase(campo(fm, 'description'))} |`;
+    return `| ${tema}${marca} | ${primeiraFrase(descriptionOf(fm))} |`;
   });
   const agentsDir = path.join(root, '.claude', 'agents');
   const agentes = fs.existsSync(agentsDir)
@@ -65,7 +80,7 @@ function generateIndex(root) {
     const fm = (() => {
       try { return fs.readFileSync(path.join(agentsDir, arquivo), 'utf8').split('---')[1] ?? ''; } catch { return ''; }
     })();
-    return `| ${campo(fm, 'name') || arquivo.replace('.md', '')} | ${primeiraFrase(campo(fm, 'description'))} |`;
+    return `| ${campo(fm, 'name') || arquivo.replace('.md', '')} | ${primeiraFrase(descriptionOf(fm))} |`;
   });
   return banner
     + '## Skills — leia `.claude/skills/<tema>/SKILL.md` antes de editar o domínio\n\n'

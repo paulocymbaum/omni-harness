@@ -14,11 +14,12 @@ LEIA o arquivo indicado antes de editar o domínio correspondente (AGENTS.md §7
 | busca-de-codigo | Busca de código com o grafo do graphify (graphify query, path, explain, affected) em vez de Grep, Glob, grep … |
 | documentar-entrega | Como documentar e encerrar uma tarefa no Exemplo SaaS, com docs de domínio em docs/, plano e entrega em docs/… |
 | entrega-em-ciclo | Orquestra o ciclo completo de uma entrega: investigação → gates → implementação → avaliação → compactação. |
+| frontend-ui-ux | Analisa frontend web (React/HTML/CSS) para qualidade de UI/UX — semântica HTML, acessibilidade, estados de te… |
 | gitflow | Gitflow determinístico do Exemplo SaaS na camada do agente (harness). |
 | implementar-tarefa | Como implementar uma tarefa do backlog de entrega em ciclo. |
 | liberar-portas | Encerra os processos que escutam uma ou várias portas TCP locais (emuladores, servidores de teste, API .NET, … |
 | modo-conciso | Respostas curtas no estilo "caveman" para gastar menos tokens de saída, sem perder precisão técnica. |
-| onboarding-assessment | >- |
+| onboarding-assessment | Roda logo após a instalação do harness (harness-init) ou quando o perfil divergir do projeto: lê o repositóri… |
 | product-owner | Triage e gestão do backlog de entrega. |
 | revisar-entrega | Revisão técnica ao final do loop de backlog. |
 
