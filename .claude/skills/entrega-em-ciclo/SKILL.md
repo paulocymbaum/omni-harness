@@ -26,9 +26,13 @@ Ao receber uma solicitação de trabalho, identifique a intenção:
 ```
 docs/entregas/<AAAA-MM-DD-slug>/
   backlog.json       ← fonte da verdade (tarefas, gates, status)
+  brd.md             ← requisitos e regras de negócio (Status: ready)
+  trd.md             ← requisitos técnicos, impacto por stack, ADRs citados
   specs/             ← uma spec por tarefa (ID.md, Status: ready)
   SUMMARY.md         ← gerado pelo compactar-entregas.mjs ao fechar
 ```
+
+Decisões arquiteturais/técnicas não moram na pasta da entrega: viram **ADR** numerado e permanente em `docs/decisions/` — ver "Decisões → ADR" mais abaixo.
 
 ---
 
@@ -85,9 +89,26 @@ Confirma que os gates falham antes de qualquer implementação. Se já passarem,
 
 ---
 
-## Antes dos cards: BRD, fluxo do usuário e épico
+## Antes dos cards: BRD, TRD, fluxo do usuário e épico
 
-Ao abrir a entrega (`backlog.mjs init <dir> --feature <slug> --compose <docker-compose> --url <url> --roteiro "<passo>"…`), escreva `brd.md` (requisitos, regras de negócio, cenários BDD) e `fluxo-usuario.md` (passos e mermaid), ambos com `Status: ready`. O épico da feature no Jira recebe os dois (e os PNGs de `diagramas/fluxo-usuario*.png`) e todo card nasce filho dele: `node scripts/tracker/sync-context.mjs <dir> --epic` cria só o épico; `--all` cria o épico e todos os cards. Regras de nome e status: `docs/jira/regras-de-epicos-e-cards.md`.
+Ao abrir a entrega (`backlog.mjs init <dir> --feature <slug> --compose <docker-compose> --url <url> --roteiro "<passo>"…`), escreva `brd.md` (requisitos, regras de negócio, cenários BDD), `trd.md` (requisitos técnicos RT-01…, impacto por stack, configuração e ambiente, estratégia de teste, **ADRs citados**) e `fluxo-usuario.md` (passos e mermaid), todos com `Status: ready`. O épico da feature no Jira recebe os três (e os PNGs de `diagramas/fluxo-usuario*.png`) e todo card nasce filho dele: `node scripts/tracker/sync-context.mjs <dir> --epic` cria só o épico; `--all` cria o épico e todos os cards. Sem os documentos prontos, o épico nasce com `brd-pendente`/`trd-pendente`/`fluxo-pendente` e a homologação é bloqueada. Regras de nome e status: `docs/jira/regras-de-epicos-e-cards.md`.
+
+## Decisões de arquitetura → ADR (numeração permanente)
+
+Decisão de arquitetura ou técnica (contratos, dados, estrutura, ferramenta nova) vira **ADR** em `docs/decisions/` — numerado, permanente, fora da pasta da entrega:
+
+```bash
+# criar PROPOSTA (o agente cria; o conteúdo decide-se com o usuário)
+node quality/delivery/adr.mjs novo "<título da decisão>" --entrega <slug>
+
+# só o usuário decide; SUPERADA exige dizer qual a substitui
+node quality/delivery/adr.mjs status ADR-0001 DECIDIDA
+node quality/delivery/adr.mjs status ADR-0002 SUPERADA --superada-por ADR-0007
+node quality/delivery/adr.mjs listar
+```
+
+- Spec e TRD **citam os ADRs** que seguem; ADR PROPOSTA **não autoriza implementação** — o implementador marca `blocked`, devolve `needs-decision` com o caminho do ADR e o agente principal pergunta ao usuário.
+- O ADR documenta contexto, decisão, alternativas descartadas e consequências: o porquê sobrevive à entrega.
 
 ## Fase C — Implementar
 

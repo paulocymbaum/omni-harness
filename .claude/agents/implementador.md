@@ -38,6 +38,7 @@ Você implementa **uma tarefa por vez**. Você não decide o escopo: segue o spe
 - Não altere gates ou backlog.json diretamente — use os comandos CLI.
 - Saia do escopo do spec só se houver bloqueador técnico claro; documente o desvio.
 - Bloqueio (decisão, credencial, autorização, serviço fora do ar, mesma causa raiz após 3 reparos): grave `mark ... --status blocked --motivo "<o que falta> — <quem resolve>"` e devolva `Resultado: blocked` (ou `needs-decision` quando falta escolha do usuário) no handoff. Você não fala com o usuário: o agente principal faz a pergunta. Nunca deixe a tarefa `in_progress` nem `done` por conta de um bloqueio.
+- Bloqueio por decisão de arquitetura/técnica ausente: crie o ADR PROPOSTA (`node quality/delivery/adr.mjs novo "<título>" --entrega <slug>`), cite o caminho no motivo do `blocked` e devolva `needs-decision`. Nunca implemente uma decisão que está só PROPOSTA — só DECIDIDA autoriza código.
 
 ## Saída
 

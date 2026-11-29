@@ -12,14 +12,15 @@ Aplicada em toda sessão. Complementa a skill `entrega-em-ciclo`.
 6. **Gates congelados** — `mark in_progress` grava `gates_sha`; se os gates da tarefa mudarem depois, o `mark done` recusa até você registrar `--correcao "<o que mudou e por quê>"`. Gate pesado: `timeout_ms` no próprio gate (padrão 120 s, máximo 15 min).
 7. **Status não se edita no JSON** — o hook `guarda-backlog.mjs` nega a edição direta de `status` em `backlog.json` (Claude Code); use `mark`.
 
-## Épico da feature, BRD, fluxo do usuário e homologação
+## Épico da feature, BRD, TRD, fluxo do usuário e homologação
 
 Detalhe e tabelas: `docs/jira/regras-de-epicos-e-cards.md`.
 
 1. **Um épico por feature, todo card é filho dele.** O `sync-context.mjs` cria o épico antes do primeiro card, com a definição completa do backlog e um texto legível para pessoas.
-2. **Antes de abrir cards, escreva o BRD e o fluxo do usuário** (`brd.md` e `fluxo-usuario.md` na pasta da entrega; `backlog.mjs init` cria os rascunhos). Cada um precisa de `Status: ready` e de nenhum dado pessoal. O BRD traz requisitos, **regras de negócio** e cenários **BDD**; o fluxo traz os passos e um diagrama mermaid (PNG opcional em `diagramas/fluxo-usuario.png`). Os dois vão no épico; sem eles o épico fica com `brd-pendente`/`fluxo-pendente`.
-3. **Defina `homologacao`** no backlog (compose do Docker local, comando para subir, URL, roteiro). Ao marcar `done` a **última** tarefa, a feature vai para `em_homologacao` e todos os cards e o épico vão para **Homologation**. Se BRD, fluxo ou ambiente Docker não estiverem prontos, não vai: o `mark` sai com exit 1 e lista o que falta. Entregue o `homologacao.md` ao usuário; `homologar <dir> --aprovar` ou `--reprovar --motivo` fecha o ciclo.
-4. Testes do Jira: `node scripts/tracker/test-funcional.mjs` (offline) e `node scripts/tracker/test-integracao.mjs` (real, com sandbox que se apaga).
+2. **Antes de abrir cards, escreva o BRD, o TRD e o fluxo do usuário** (`brd.md`, `trd.md` e `fluxo-usuario.md` na pasta da entrega; `backlog.mjs init` cria os rascunhos). Cada um precisa de `Status: ready` e de nenhum dado pessoal. O BRD traz requisitos, **regras de negócio** e cenários **BDD**; o TRD traz **requisitos técnicos** (RT-01…), impacto por stack, configuração/ambiente, estratégia de teste e **cita os ADRs** que a entrega segue; o fluxo traz os passos e um diagrama mermaid (PNG opcional em `diagramas/fluxo-usuario.png`). Os três vão no épico; sem eles o épico fica com `brd-pendente`/`trd-pendente`/`fluxo-pendente`.
+3. **Decisão de arquitetura ou técnica vira ADR** — registro numerado e permanente em `docs/decisions/` (fora da pasta da entrega: sobrevive à compactação). Criar: `node quality/delivery/adr.mjs novo "<título>" --entrega <slug>` (nasce **PROPOSTA**). Decidir é do usuário: `adr.mjs status ADR-NNNN DECIDIDA`. Substituir: `adr.mjs status ADR-NNNN SUPERADA --superada-por ADR-MMMM`. Spec e TRD citam os ADRs; **nenhuma decisão só PROPOSTA é implementada** — o implementador devolve `needs-decision` com o caminho do ADR.
+4. **Defina `homologacao`** no backlog (compose do Docker local, comando para subir, URL, roteiro). Ao marcar `done` a **última** tarefa, a feature vai para `em_homologacao` e todos os cards e o épico vão para **Homologation**. Se BRD, TRD, fluxo ou ambiente Docker não estiverem prontos, não vai: o `mark` sai com exit 1 e lista o que falta. Entregue o `homologacao.md` ao usuário; `homologar <dir> --aprovar` ou `--reprovar --motivo` fecha o ciclo.
+5. Testes do Jira: `node scripts/tracker/test-funcional.mjs` (offline) e `node scripts/tracker/test-integracao.mjs` (real, com sandbox que se apaga).
 
 ## Bloqueio: nunca encerre calado
 

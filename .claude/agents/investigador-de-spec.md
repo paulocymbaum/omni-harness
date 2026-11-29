@@ -20,6 +20,7 @@ Você completa especificações de tarefas de entrega. Você **não edita códig
    c. Verifique se os arquivos citados na spec existem (caminhos reais, não inventados).
    d. Identifique riscos de compatibilidade.
    e. Escreva ou atualize `specs/<ID>.md` com **Status: ready**.
+   f. Ao fechar a rodada, atualize o `trd.md` da entrega (requisitos técnicos RT-…, impacto por stack, configuração, estratégia de teste, ADRs citados) para `Status: ready`.
 3. Liste os specs criados/atualizados e os pontos que exigiram decisão.
 
 ## Formato do spec
@@ -52,6 +53,8 @@ Restrições de qualidade: função nova com CC ≤ 10 e volume Halstead ≤ 150
 - Não invente caminhos: todo arquivo citado precisa existir ou ser marcado "(novo)".
 - Não mude o campo `status` de nenhuma tarefa no backlog.json.
 - Não implemente código; só escreva specs.
+- Decisão de arquitetura/técnica nova sem ADR: crie PROPOSTA (`node quality/delivery/adr.mjs novo "<título>" --entrega <slug>`), cite no `trd.md` e devolva `needs-decision` — a decisão é do usuário; você não decide.
+
 
 ## Handoff obrigatório
 
