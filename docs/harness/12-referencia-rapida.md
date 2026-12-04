@@ -79,6 +79,7 @@ node --test quality/test/autofix.test.mjs
 omni-harness hosts [destino] [--json]              # hosts suportados e paths resolvidos (com overrides do hospedeiro)
 node --test quality/test/hosts.test.mjs              # integração por host (claude-code, cline, codex, vscode, antigravity, kiro, cursor, opencode, kimicode)
 node --test quality/test/ide-providers.test.mjs      # matriz funcional dos provedores: init + hook/carrier respondendo + doctor, provedor a provedor
+node --test quality/test/stacks-smoke-dart.test.mjs quality/test/stacks-smoke-rust.test.mjs quality/test/stacks-smoke-typescript.test.mjs quality/test/stacks-smoke-dotnet.test.mjs quality/test/stacks-smoke-tool-missing.test.mjs  # smoke REAL por stack: rotina do runner contra repo fixture (bom → pass, defeito proposital → fail, tool ausente → tool.missing); skip quando a toolchain não existe no hospedeiro
 node --test quality/test/package.test.mjs              # pacote npm: bin, files e fluxo dlx de ponta a ponta
 # Testes de motor com fixtures do exemplo: bootstrap-example-profile ativa o perfil automaticamente (sem env):
 HARNESS_PROFILE_DIR="$PWD/quality/examples/exemplo-saas/profile" node --test quality/examples/exemplo-saas/gates/version.test.mjs quality/examples/exemplo-saas/gates/version-flow.test.mjs
