@@ -53,7 +53,7 @@ Ao final, informe: 1) arquivos criados; 2) arquivos alterados; 3) decisões prin
 - **Gates**: `quality/gates/` — uma regra testável por arquivo; registry e precedência em `quality/lib/`.
 - **Perfil do hospedeiro**: `quality/profile/` — identidade do projeto, ativos e prompt overlay.
 - **Hooks por agente**: Claude Code em `.claude/` (settings + hooks), Cline em `.clinerules/hooks/` — sempre ponte para o núcleo `quality/`.
-- **Carriers de instruções**: VS Code/Copilot (`.github/copilot-instructions.md`), Antigravity (`.antigravity/rules/`), Kiro (`.kiro/steering/`) — apontam para este arquivo.
+- **Carriers de instruções**: VS Code/Copilot (`.github/copilot-instructions.md`), Antigravity (`.antigravity/rules/`), Kiro (`.kiro/steering/`), Cursor (`.cursor/rules/omni-harness.mdc`) — apontam para este arquivo. O Cursor ainda importa os hooks do Claude Code de `.claude/settings.json` (Third-Party Imports; ADR-0001).
 - **Docs vivos**: `docs/harness/` — cada workflow com doc próprio.
 - **Instalação/saúde**: `bin/omni-harness.mjs` (`doctor`, `hosts`) — diagnostica o hospedeiro.
 

@@ -148,7 +148,7 @@ test('settings.json registra o registro pós-consulta e a atualização do grafo
   const root = path.dirname(QUALITY_DIR);
   const post = JSON.parse(fs.readFileSync(path.join(root, '.claude/settings.json'), 'utf8')).hooks.PostToolUse;
   const commands = (matcher) => post.find((e) => e.matcher === matcher).hooks.map((h) => h.command).join('\n');
-  assert.match(commands('Bash'), /post-search-graphify\.mjs/);
+  assert.match(commands('Bash|Shell'), /post-search-graphify\.mjs/);
   assert.match(commands('Edit|Write|MultiEdit|NotebookEdit'), /post-edit-graphify\.mjs/);
   const ignore = fs.readFileSync(path.join(root, '.gitignore'), 'utf8').split('\n');
   assert.ok(ignore.includes('graphify-out'), 'sem barra final: `graphify-out/` só casa diretório, não o symlink');

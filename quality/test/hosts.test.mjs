@@ -1,6 +1,7 @@
 // Gate R-HOSTS — o instalador semeia a integração CERTA por host de agente:
 //   hooks nativos → Claude Code (.claude) e Cline (.clinerules/hooks);
-//   carriers de instruções → VS Code/Copilot (.github), Antigravity (.antigravity/rules), Kiro (.kiro/steering);
+//   carriers de instruções → VS Code/Copilot (.github), Antigravity (.antigravity/rules), Kiro (.kiro/steering)
+//   e Cursor (.cursor/rules, formato .mdc com frontmatter);
 //   Codex → AGENTS.md da raiz (sem hook de repo). Registro: quality/lib/hosts.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,8 +22,8 @@ function init(dest, hostsSpec) {
   assert.equal(r.status, 0, `init --hosts ${hostsSpec ?? '(default)'} falhou: ${r.stderr}`);
 }
 
-test('registro: 8 hosts com ids únicos; default = claude-code + cline', () => {
-  assert.deepEqual(ALL_IDS.sort(), ['antigravity', 'claude-code', 'cline', 'codex', 'kimicode', 'kiro', 'opencode', 'vscode'].sort());
+test('registro: 9 hosts com ids únicos; default = claude-code + cline', () => {
+  assert.deepEqual(ALL_IDS.sort(), ['antigravity', 'claude-code', 'cline', 'codex', 'cursor', 'kimicode', 'kiro', 'opencode', 'vscode'].sort());
   assert.deepEqual(DEFAULT_HOSTS, ['claude-code', 'cline']);
   for (const h of HOSTS) assert.ok(h.nome && h.nota, `host ${h.id} sem nome/nota`);
 });
@@ -30,9 +31,11 @@ test('registro: 8 hosts com ids únicos; default = claude-code + cline', () => {
 test('parseHosts: all, lista, erro de id desconhecido e default', () => {
   assert.deepEqual(parseHosts('all').ids, ALL_IDS);
   assert.deepEqual(parseHosts('kiro,vscode').ids, ['kiro', 'vscode']);
-  const ruim = parseHosts('cursor');
+  const bom = parseHosts('cursor');
+  assert.deepEqual(bom.ids, ['cursor']);
+  const ruim = parseHosts('warp');
   assert.equal(ruim.ids.length, 0);
-  assert.match(ruim.erros[0], /cursor/);
+  assert.match(ruim.erros[0], /warp/);
   assert.deepEqual(parseHosts(undefined).ids, DEFAULT_HOSTS);
 });
 
@@ -42,6 +45,11 @@ test('carriers: caminhos por host e conteúdo apontando AGENTS.md + motor', () =
   assert.equal(kiro.relPath, '.kiro/steering/omni-harness.md');
   assert.match(kiro.content, /AGENTS\.md/);
   assert.match(kiro.content, /quality\/run\.mjs --tier rapido/);
+  const cursor = carrierFor('cursor', 'fixture');
+  assert.equal(cursor.relPath, '.cursor/rules/omni-harness.mdc');
+  assert.match(cursor.content, /^---\n/, 'carrier .mdc começa com frontmatter (Agents Window ignora .md)');
+  assert.match(cursor.content, /alwaysApply: true/);
+  assert.match(cursor.content, /AGENTS\.md/);
   assert.match(carrierContent('qualquer').split('\n')[0], /Omni Harness/);
 });
 
@@ -55,6 +63,7 @@ test('init --hosts all: integração de TODOS os hosts no fixture', () => {
       '.github/copilot-instructions.md',
       '.antigravity/rules/omni-harness.md',
       '.kiro/steering/omni-harness.md',
+      '.cursor/rules/omni-harness.mdc',
       'AGENTS.md',
       'quality/profile/fixture-hosts.json',
     ]) {
@@ -75,6 +84,20 @@ test('init --hosts vscode: só carrier de instruções (sem hooks de nenhum tipo
     const carrier = fs.readFileSync(path.join(tmp, '.github', 'copilot-instructions.md'), 'utf8');
     assert.match(carrier, /Omni Harness/);
     assert.match(carrier, /quality\/run\.mjs/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}, { timeout: 90_000 });
+
+test('init --hosts cursor: carrier .mdc com frontmatter, sem hooks (Cursor importa os do Claude Code)', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hosts-cursor-'));
+  try {
+    init(tmp, 'cursor');
+    const mdc = fs.readFileSync(path.join(tmp, '.cursor', 'rules', 'omni-harness.mdc'), 'utf8');
+    assert.match(mdc, /^---\n[\s\S]*alwaysApply: true[\s\S]*---\n/, 'frontmatter MDC');
+    assert.match(mdc, /AGENTS\.md/);
+    assert.equal(fs.existsSync(path.join(tmp, '.cursor', 'hooks.json')), false, 'hooks vêm do import do .claude/settings.json, não de hooks.json');
+    assert.equal(fs.existsSync(path.join(tmp, '.claude', 'settings.json')), false, 'claude-code não foi pedido');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -128,9 +151,9 @@ test('resolveHosts: JSON inválido reporta erro sem derrubar; host desconhecido 
     const r = resolveHosts(root);
     assert.ok(r.erros.some((e) => e.includes('hosts.json')), r.erros.join('; '));
     assert.equal(r.hosts.length, ALL_IDS.length, 'defaults prevalecem');
-    fs.writeFileSync(path.join(root, 'quality', 'hosts.json'), '{"hosts": { "cursor": { "carrier": "x" } }}');
+    fs.writeFileSync(path.join(root, 'quality', 'hosts.json'), '{"hosts": { "warp": { "carrier": "x" } }}');
     const r2 = resolveHosts(root);
-    assert.ok(r2.erros.some((e) => e.includes('cursor')));
+    assert.ok(r2.erros.some((e) => e.includes('warp')));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -175,10 +198,10 @@ test('host cline sem git: TaskStart/TaskComplete NÃO silenciam (contexto de gat
 test('init --hosts inválido: falha citando os ids válidos', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hosts-inv-'));
   try {
-    const r = spawnSync(process.execPath, [INIT, tmp, '--hosts', 'cursor,warp'], { encoding: 'utf8', timeout: 30_000 });
+    const r = spawnSync(process.execPath, [INIT, tmp, '--hosts', 'warp,tabnine'], { encoding: 'utf8', timeout: 30_000 });
     assert.notEqual(r.status, 0);
-    assert.match(r.stderr, /cursor/);
     assert.match(r.stderr, /warp/);
+    assert.match(r.stderr, /tabnine/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

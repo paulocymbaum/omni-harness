@@ -14,7 +14,6 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
@@ -66,7 +65,7 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Shell",
         "hooks": [
           {
             "type": "command",
@@ -83,7 +82,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Grep|Glob",
+        "matcher": "Bash|Shell|Grep|Glob",
         "hooks": [
           {
             "type": "command",

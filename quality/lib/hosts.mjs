@@ -58,6 +58,16 @@ export const HOSTS = [
     nota: 'steering sempre-on; specs do Kiro continuam no fluxo do hospedeiro',
   },
   {
+    id: 'cursor',
+    nome: 'Cursor (Grok Build)',
+    carrier: {
+      path: '.cursor/rules/omni-harness.mdc',
+      frontmatter: '---\ndescription: Omni Harness — regras núcleo (motor quality/, gates, ciclo de entrega)\nalwaysApply: true\n---\n',
+    },
+    integration: [],
+    nota: 'carrier .mdc sempre-no-contexto; hooks SEM arquivo próprio: o Cursor importa os hooks do protocolo Claude Code direto do .claude/settings.json (Third-Party Imports, default ON) — ADR-0001',
+  },
+  {
     id: 'opencode',
     nome: 'OpenCode',
     integration: ['.opencode/plugin/omni-harness.js'],
@@ -74,11 +84,13 @@ export const HOSTS = [
 export const DEFAULT_HOSTS = ['claude-code', 'cline'];
 export const ALL_IDS = HOSTS.map((h) => h.id);
 
-/** Normaliza carrier de um host resolvido: string | {path} → { path }. */
+/** Normaliza carrier de um host resolvido: string | {path, frontmatter?} → { path, frontmatter? }. */
 function normalizeCarrier(host) {
   const c = host.carrier;
   if (c == null) return null;
-  return typeof c === 'string' ? { path: c } : { path: c.path };
+  const base = typeof c === 'string' ? { path: c } : { path: c.path };
+  if (typeof c === 'object' && c != null && c.frontmatter) base.frontmatter = c.frontmatter;
+  return base;
 }
 
 /**
@@ -170,5 +182,7 @@ export function carrierFor(hostOrId, nomeProjeto) {
   const c = host && host.carrier;
   if (!host || !c || !c.path) return null;
   const relPath = c.path;
-  return { relPath, content: carrierContent(nomeProjeto), dir: path.posix.dirname(relPath) };
+  const corpo = carrierContent(nomeProjeto);
+  const content = c.frontmatter ? `${c.frontmatter}\n${corpo}` : corpo;
+  return { relPath, content, dir: path.posix.dirname(relPath) };
 }
