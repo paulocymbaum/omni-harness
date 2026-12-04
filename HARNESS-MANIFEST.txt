@@ -1319,6 +1319,13 @@ quality/test/risk.test.mjs
 quality/test/runners-stacks.test.mjs
 quality/test/sanitize.test.mjs
 quality/test/search-guard.test.mjs
+quality/test/stacks-smoke-child.mjs
+quality/test/stacks-smoke-dart.test.mjs
+quality/test/stacks-smoke-dotnet.test.mjs
+quality/test/stacks-smoke-helpers.mjs
+quality/test/stacks-smoke-rust.test.mjs
+quality/test/stacks-smoke-tool-missing.test.mjs
+quality/test/stacks-smoke-typescript.test.mjs
 quality/test/shell.test.mjs
 quality/test/teto-fuzzy.test.mjs
 quality/test/tiers-paralelo.test.mjs

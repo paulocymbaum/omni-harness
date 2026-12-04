@@ -17,6 +17,7 @@ Obrigado por considerar contribuir! Este repo é o **núcleo agnóstico** do har
 node --test quality/test/profile.test.mjs quality/test/hosts.test.mjs quality/test/package.test.mjs quality/test/attach.test.mjs
 node --test quality/test/gates.test.mjs quality/test/gates-novos.test.mjs quality/test/hooks.test.mjs quality/test/risk.test.mjs
 HARNESS_PROFILE_DIR="$PWD/quality/examples/exemplo-saas/profile" node --test quality/test/gates.test.mjs quality/test/risk.test.mjs .claude/hooks/test/regras.test.mjs quality/test/jira-spec-sync.test.mjs
+node --test quality/test/stacks-smoke-dart.test.mjs quality/test/stacks-smoke-rust.test.mjs quality/test/stacks-smoke-typescript.test.mjs quality/test/stacks-smoke-dotnet.test.mjs quality/test/stacks-smoke-tool-missing.test.mjs  # smoke real por stack: rotina de runner contra fixture; skip condicional à toolchain
 node quality/agents/sync-clinerules.mjs --check
 ```
 
