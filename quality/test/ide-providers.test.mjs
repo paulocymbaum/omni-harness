@@ -46,6 +46,9 @@ test('registro de provedores: hooks nativos × carriers × AGENTS.md', () => {
   assert.equal(by.opencode.carrier, undefined, 'opencode lê AGENTS.md da raiz');
   assert.equal(by.kimicode.integration.length, 0, 'kimicode usa AGENTS.md da raiz (hooks nativos ainda sem formato público)');
   assert.equal(by.kimicode.carrier, undefined, 'kimicode lê AGENTS.md nativo');
+  assert.equal(by.cursor.carrier?.path, '.cursor/rules/omni-harness.mdc', 'carrier nativo .mdc (Agents Window ignora .md)');
+  assert.equal(by.cursor.integration.length, 0, 'cursor não instala hooks próprios: importa os do claude-code (Third-Party Imports)');
+  assert.match(by.cursor.nota, /claude/i, 'nota documenta o import de hooks do Claude Code');
 });
 
 // ── Provedor: Claude Code ──────────────────────────────────────────────────────
@@ -112,6 +115,24 @@ for (const host of HOSTS.filter((h) => h.carrier)) {
     }
   }, { timeout: 90_000 });
 }
+
+// ── Provedor: Cursor (Grok Build, Agents Window) ──────────────────────────────
+// Hooks NÃO são instalados: o Cursor importa os hooks do protocolo Claude Code direto do
+// .claude/settings.json (Third-Party Imports, ligado por default). ADR-0001 (docs/decisions).
+test('provedor cursor: carrier .mdc com frontmatter e sem hooks próprios', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prov-cursor-'));
+  try {
+    initHost(tmp, 'cursor');
+    const mdc = fs.readFileSync(path.join(tmp, '.cursor', 'rules', 'omni-harness.mdc'), 'utf8');
+    assert.match(mdc, /^---\n/, 'frontmatter MDC');
+    assert.match(mdc, /alwaysApply: true/, 'regra sempre no contexto');
+    assert.match(mdc, /quality\/run\.mjs --tier rapido/, 'carrier ensina o motor via CLI');
+    assert.equal(fs.existsSync(path.join(tmp, '.cursor', 'hooks.json')), false, 'sem hooks.json: hooks vêm do import do Claude Code');
+    assert.match(fs.readFileSync(path.join(tmp, 'AGENTS.md'), 'utf8'), /quality\/profile/, 'AGENTS.md aponta o perfil');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}, { timeout: 90_000 });
 
 // ── Provedor: Codex ────────────────────────────────────────────────────────────
 test('provedor codex: AGENTS.md da raiz é o transporte (sem hooks, motor via CLI)', () => {

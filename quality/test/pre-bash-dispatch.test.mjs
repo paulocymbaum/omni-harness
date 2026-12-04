@@ -133,7 +133,7 @@ test('settings.json: UMA entrada de PreToolUse para Bash, Grep e Glob; os script
   const pre = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8')).hooks.PreToolUse;
   const search = pre.filter((e) => /Bash/.test(e.matcher));
   assert.equal(search.length, 1, 'um único despachante para Bash, Grep e Glob');
-  assert.equal(search[0].matcher, 'Bash|Grep|Glob');
+  assert.equal(search[0].matcher, 'Bash|Shell|Grep|Glob', 'Shell entra para o Cursor (mapeia Bash→Shell, ADR-0001)');
   assert.equal(search[0].hooks.length, 1);
   assert.match(search[0].hooks[0].command, /pre-bash-dispatch\.mjs/);
   const edits = pre.filter((e) => !/Bash/.test(e.matcher));

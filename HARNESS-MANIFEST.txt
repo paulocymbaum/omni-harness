@@ -1,4 +1,4 @@
-Omni Harness — núcleo agnóstico de agentes de código multi-host (Claude Code, Cline, Codex, VS Code/Copilot, Antigravity, Kiro)
+Omni Harness — núcleo agnóstico de agentes de código multi-host (Claude Code, Cline, Codex, VS Code/Copilot, Antigravity, Kiro, Cursor)
 Base: bundle de fluxo@9b89bc9df04c7883b0197bbe85c34d67c66ab175 + R0..R5 agnóstico completo + apartamento do Exemplo SaaS (exemplo em quality/examples/exemplo-saas) + distribuição (package.json, bin CLI, install.sh, Formula brew, hosts múltiplos com overrides do hospedeiro) + open-source (MIT, governança) + projeto local (sem CI/Actions; validação pela bateria de testes local)
 Data: 2026-11-23T01:29Z
 
