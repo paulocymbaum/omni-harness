@@ -71,9 +71,11 @@ Omni Harness 把这一前提应用到 AI 生成的代码上：**确定性 gate �
 
 ## 工作原理（4 个支柱）
 
+![Omni Harness 流程 —— 智能体宿主 → 核心引擎 → 下游，以及覆盖的技术栈](docs/harness/diagramas/fluxo-harness.png)
+
 1. **确定性引擎** — `node quality/run.mjs` 以三个层级运行可测试的 gates（`quality/gates/`）：**快速**（每次编辑）、**例行**（交付完成时）和**完整**（高风险）。宿主缺少工具 = 带影响与行动的开放告警；绝不静默，绝不崩溃。
 2. **宿主配置档案** (`quality/profile/`) — 项目间所有可变项：层/栈、架构边界、runners、阈值、tracker、gitflow、PII 策略（packs）、locale 与 prompt overlay。Schema v1 已验证（`quality/lib/profile.mjs`）。
-3. **多宿主** — `harness-init` 为每个智能体安装正确的集成：原生 hooks（Claude Code、Cline）或指令载体（Codex、Copilot、Antigravity、Kiro、OpenCode、Kimi Code）。同一策略，两种传输。
+3. **多宿主** — `harness-init` 为每个智能体安装正确的集成：原生 hooks（Claude Code、Cline——以及直接加载 Claude hooks 的 Cursor）或指令载体（Codex、Copilot、Antigravity、Kiro、OpenCode、Kimi Code）。同一策略，三种传输。
 4. **交付循环** — 调查 → 用 gate 证明缺陷 → 实现 → 评估，带版本化 backlog 并镜像到 tracker（Jira 或 `none`）。
 
 ## Upstream 与 Downstream
@@ -146,6 +148,7 @@ RunStart hooks 列出宿主拥有的 ✔/✘ 工具（lizard、dart、flutter、
 | **VS Code (Copilot)** | `.github/copilot-instructions.md` | 指向 AGENTS.md 的指令 + CLI gates |
 | **Antigravity (Google)** | `.antigravity/rules/omni-harness.md` + `AGENTS.md` | workspace 规则载体 |
 | **Kiro (AWS)** | `.kiro/steering/omni-harness.md` + `AGENTS.md` | 常驻 steering |
+| **Cursor (Grok Build)** | `.cursor/rules/omni-harness.mdc` + `AGENTS.md` | 通过 Third-Party Imports（默认开启）直接加载 `.claude/settings.json` 中的 Claude Code hooks；`.mdc` carrier 常驻上下文 |
 | **OpenCode** | `.opencode/plugin/omni-harness.js` + `AGENTS.md` | 原生读取 AGENTS.md；插件通过 pre-bash 阻止 bash，通过 post-edit 为编辑打分 |
 | **Kimi Code CLI (Moonshot)** | `AGENTS.md` | 原生读取 AGENTS.md；原生 lifecycle hooks 尚无公开格式——通过 CLI 运行 gates |
 

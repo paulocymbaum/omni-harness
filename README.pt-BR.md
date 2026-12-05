@@ -71,9 +71,11 @@ O Omni Harness aplica essa premissa ao código gerado por IA: **gates determiní
 
 ## Como funciona (a ideia em 4 pilares)
 
+![Fluxo do Omni Harness — hosts de agente → motor núcleo → downstream, e as stacks cobertas](docs/harness/diagramas/fluxo-harness.png)
+
 1. **Motor determinístico** — `node quality/run.mjs` roda gates testáveis (`quality/gates/`) em três níveis: **rápido** (a cada edição), **rotina** (ao concluir) e **completo** (risco alto). Ferramenta ausente no hospedeiro = aviso aberto com impacto e ação; nunca silêncio, nunca crash.
 2. **Perfil do hospedeiro** (`quality/profile/`) — tudo que varia por projeto: camadas/stacks, fronteiras de arquitetura, runners, thresholds, tracker, gitflow, política PII (packs), locale e overlay de prompts. Schema v1 validado (`quality/lib/profile.mjs`).
-3. **Multi-host** — `harness-init` instala a integração certa para cada agente: hooks nativos (Claude Code, Cline) ou carriers de instruções (Codex, Copilot, Antigravity, Kiro, OpenCode, Kimi Code). Mesma política, dois transportes.
+3. **Multi-host** — `harness-init` instala a integração certa para cada agente: hooks nativos (Claude Code, Cline — e Cursor, que importa os hooks do Claude diretamente) ou carriers de instruções (Codex, Copilot, Antigravity, Kiro, OpenCode, Kimi Code). Mesma política, três transportes.
 4. **Ciclo de entrega** — investigação → gates que provam a falha → implementação → avaliação, com backlog versionado e espelho em tracker (Jira ou `none`).
 
 ## Upstream e Downstream
@@ -146,6 +148,7 @@ Hooks do RunStart listam ✔/✘ o que o hospedeiro tem (lizard, dart, flutter, 
 | **VS Code (Copilot)** | `.github/copilot-instructions.md` | instruções apontando AGENTS.md + gates via CLI |
 | **Antigravity (Google)** | `.antigravity/rules/omni-harness.md` + `AGENTS.md` | carrier de regras do workspace |
 | **Kiro (AWS)** | `.kiro/steering/omni-harness.md` + `AGENTS.md` | steering sempre-on |
+| **Cursor (Grok Build)** | `.cursor/rules/omni-harness.mdc` + `AGENTS.md` | importa os hooks do Claude Code de `.claude/settings.json` (Third-Party Imports, ligado por default); carrier `.mdc` sempre no contexto |
 | **OpenCode** | `.opencode/plugin/omni-harness.js` + `AGENTS.md` | lê AGENTS.md nativamente; plugin bloqueia bash pelo pre-bash e pontua edições pelo post-edit |
 | **Kimi Code CLI (Moonshot)** | `AGENTS.md` | lê AGENTS.md nativamente; lifecycle hooks nativos ainda sem formato público — gates via CLI |
 

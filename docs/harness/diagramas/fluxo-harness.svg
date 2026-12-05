@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="980" viewBox="0 0 1560 980" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1560" height="980" fill="#ffffff"/>
+  <text x="780" y="46" text-anchor="middle" font-size="27" font-weight="700" fill="#111">Omni Harness — deterministic quality flow, any IDE, any stack</text>
+  <text x="780" y="72" text-anchor="middle" font-size="14" fill="#666">upstream: context in · core: gates and verdicts · downstream: docs, tracker, release</text>
+
+  <!-- COLUNA A — hosts -->
+  <rect x="30" y="95" width="400" height="530" rx="12" fill="#eef4fb" stroke="#4477aa" stroke-width="1.5"/>
+  <text x="230" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#2c5a8a">1 · Agent host (any IDE)</text>
+  <text x="230" y="144" text-anchor="middle" font-size="12.5" fill="#4a6a8a">same policy, three transports</text>
+  <text x="50" y="176" font-size="12" font-weight="700" fill="#2e8b57">NATIVE HOOKS (stdin JSON · exit 2 blocks)</text>
+  <g font-size="13.5">
+    <rect x="50" y="186" width="360" height="32" rx="7" fill="#ffffff" stroke="#2e8b57"/><text x="66" y="207" font-weight="600">Claude Code</text><text x="394" y="207" text-anchor="end" font-size="11" fill="#777">settings.json + hooks</text>
+    <rect x="50" y="224" width="360" height="32" rx="7" fill="#ffffff" stroke="#2e8b57"/><text x="66" y="245" font-weight="600">Cline</text><text x="394" y="245" text-anchor="end" font-size="11" fill="#777">.clinerules/hooks → bridge</text>
+    <rect x="50" y="262" width="360" height="32" rx="7" fill="#ffffff" stroke="#2e8b57"/><text x="66" y="283" font-weight="600">Cursor (Grok Build)</text><text x="394" y="283" text-anchor="end" font-size="11" fill="#777">imports Claude hooks · .mdc</text>
+    <rect x="50" y="300" width="360" height="32" rx="7" fill="#ffffff" stroke="#2e8b57"/><text x="66" y="321" font-weight="600">OpenCode</text><text x="394" y="321" text-anchor="end" font-size="11" fill="#777">plugin → pre-bash / post-edit</text>
+  </g>
+  <text x="50" y="362" font-size="12" font-weight="700" fill="#4477aa">INSTRUCTION CARRIER (prompt contract + gates via CLI)</text>
+  <g font-size="13.5">
+    <rect x="50" y="372" width="360" height="32" rx="7" fill="#ffffff" stroke="#4477aa"/><text x="66" y="393" font-weight="600">VS Code (Copilot)</text><text x="394" y="393" text-anchor="end" font-size="11" fill="#777">copilot-instructions.md</text>
+    <rect x="50" y="410" width="360" height="32" rx="7" fill="#ffffff" stroke="#4477aa"/><text x="66" y="431" font-weight="600">Antigravity (Google)</text><text x="394" y="431" text-anchor="end" font-size="11" fill="#777">.antigravity/rules</text>
+    <rect x="50" y="448" width="360" height="32" rx="7" fill="#ffffff" stroke="#4477aa"/><text x="66" y="469" font-weight="600">Kiro (AWS)</text><text x="394" y="469" text-anchor="end" font-size="11" fill="#777">.kiro/steering</text>
+  </g>
+  <text x="50" y="510" font-size="12" font-weight="700" fill="#8a6d3b">AGENTS.MD ONLY (cross-tool standard)</text>
+  <g font-size="13.5">
+    <rect x="50" y="520" width="360" height="32" rx="7" fill="#ffffff" stroke="#8a6d3b"/><text x="66" y="541" font-weight="600">Codex CLI (OpenAI)</text><text x="394" y="541" text-anchor="end" font-size="11" fill="#777">root AGENTS.md</text>
+    <rect x="50" y="558" width="360" height="32" rx="7" fill="#ffffff" stroke="#8a6d3b"/><text x="66" y="579" font-weight="600">Kimi Code CLI (Moonshot)</text><text x="394" y="579" text-anchor="end" font-size="11" fill="#777">root AGENTS.md</text>
+  </g>
+  <!-- COLUNA B — core -->
+  <rect x="480" y="95" width="580" height="530" rx="12" fill="#eefaf1" stroke="#2e8b57" stroke-width="1.5"/>
+  <text x="770" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#22633c">2 · Core engine (quality/)</text>
+  <text x="770" y="144" text-anchor="middle" font-size="12.5" fill="#4a7a5a">deterministic engine — testable gates, open failure</text>
+  <g font-size="13">
+    <rect x="510" y="162" width="520" height="56" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="526" y="184" font-weight="700">SessionStart → context</text>
+    <text x="526" y="204" font-size="12" fill="#555">rules → skills → spec → plan · profile overlay · tools ✔/✘</text>
+    <rect x="510" y="234" width="520" height="56" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="526" y="256" font-weight="700">Delivery backlog (one task in progress)</text>
+    <text x="526" y="276" font-size="12" fill="#555">spec ready · gates prove the failure BEFORE code · deps done</text>
+    <rect x="510" y="306" width="520" height="72" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="526" y="328" font-weight="700">Edit loop — hooks guard every step</text>
+    <text x="526" y="348" font-size="12" fill="#555">pre-bash: gitflow · risk · rtk rewrite · graphify first</text>
+    <text x="526" y="366" font-size="12" fill="#555">post-edit: autofix + fast tier · guards: backlog · delivery · PII</text>
+    <rect x="510" y="394" width="520" height="56" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="526" y="416" font-weight="700">Quality tiers → verdict</text>
+    <text x="526" y="436" font-size="12" fill="#555">fast (every edit) · routine (delivery) · full (high risk) · evidence hash</text>
+    <rect x="510" y="466" width="250" height="60" rx="8" fill="#e6f4ea" stroke="#2e8b57" stroke-width="1.5"/>
+    <text x="635" y="490" text-anchor="middle" font-weight="700" fill="#22633c">APPROVED ✓</text>
+    <text x="635" y="510" text-anchor="middle" font-size="11.5" fill="#4a7a5a">commit · mark done runs gates</text>
+    <rect x="780" y="466" width="250" height="60" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="905" y="490" text-anchor="middle" font-weight="700" fill="#8f241b">BLOCKED ✗</text>
+    <text x="905" y="510" text-anchor="middle" font-size="11.5" fill="#a04a42">fix the cause — never bypass</text>
+  </g>
+  <path d="M 1030 496 L 1044 496 L 1044 342 L 1036 342" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 770 218 L 770 232" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 770 290 L 770 304" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 770 378 L 770 392" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 680 450 L 680 464" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 860 450 L 860 464" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- COLUNA C — downstream -->
+  <rect x="1110" y="95" width="420" height="530" rx="12" fill="#fdf3e7" stroke="#d2691e" stroke-width="1.5"/>
+  <text x="1320" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#9a4d12">3 · Downstream</text>
+  <text x="1320" y="144" text-anchor="middle" font-size="12.5" fill="#a3702e">same verdicts, versioned trail</text>
+  <g font-size="13">
+    <rect x="1135" y="170" width="370" height="58" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="1151" y="192" font-weight="700">Docs</text>
+    <text x="1151" y="212" font-size="12" fill="#555">domain docs · delivery records · ADRs</text>
+    <rect x="1135" y="244" width="370" height="58" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="1151" y="266" font-weight="700">Tracker mirror (pluggable)</text>
+    <text x="1151" y="286" font-size="12" fill="#555">Jira cards per task · status via CLI only</text>
+    <rect x="1135" y="318" width="370" height="58" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="1151" y="340" font-weight="700">Local release</text>
+    <text x="1151" y="360" font-size="12" fill="#555">bump twin → RELEASE · main · develop</text>
+    <rect x="1135" y="392" width="370" height="58" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="1151" y="414" font-weight="700">Homologation</text>
+    <text x="1151" y="434" font-size="12" fill="#555">docker compose · approve / reprove closes the cycle</text>
+    <rect x="1135" y="466" width="370" height="76" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="1151" y="488" font-weight="700">Profile (the only project-specific part)</text>
+    <text x="1151" y="508" font-size="12" fill="#555">layers · boundaries · runners · thresholds · gitflow</text>
+    <text x="1151" y="526" font-size="12" fill="#555">PII packs · locale · prompt overlay</text>
+  </g>
+  <path d="M 1320 228 L 1320 242" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 1320 302 L 1320 316" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 1320 376 L 1320 390" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- flechas entre colunas -->
+  <path d="M 432 360 L 476 360" fill="none" stroke="#555" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="454" y="345" text-anchor="middle" font-size="11" fill="#555">hooks /</text>
+  <text x="454" y="378" text-anchor="middle" font-size="11" fill="#555">CLI</text>
+  <path d="M 1062 360 L 1106 360" fill="none" stroke="#555" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="1084" y="345" text-anchor="middle" font-size="11" fill="#555">verdicts ·</text>
+  <text x="1084" y="378" text-anchor="middle" font-size="11" fill="#555">evidence</text>
+  <!-- FAIXA STACKS -->
+  <rect x="30" y="650" width="1500" height="260" rx="12" fill="#f7f7f8" stroke="#999" stroke-width="1.2"/>
+  <text x="780" y="682" text-anchor="middle" font-size="18" font-weight="700" fill="#333">Stacks — one runner per language (which stack, where it lives: profile data, not code)</text>
+  <g font-size="13">
+    <rect x="55" y="700" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="71" y="724" font-weight="700" fill="#2c6e80">Dart / Flutter</text>
+    <text x="71" y="744" font-size="12" fill="#555">runners/flutter.mjs — dart analyze per file</text>
+    <text x="71" y="762" font-size="12" fill="#555">feature-related tests · full suite (full tier) · diff coverage</text>
+    <rect x="430" y="700" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="446" y="724" font-weight="700" fill="#2c6e80">TypeScript / Node (pnpm)</text>
+    <text x="446" y="744" font-size="12" fill="#555">runners/typescript.mjs — lint · tsc --noEmit</text>
+    <text x="446" y="762" font-size="12" fill="#555">related tests · vitest / node --test · supply chain</text>
+    <rect x="805" y="700" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="821" y="724" font-weight="700" fill="#2c6e80">C# / .NET</text>
+    <text x="821" y="744" font-size="12" fill="#555">runners/backend.mjs — build -warnaserror</text>
+    <text x="821" y="762" font-size="12" fill="#555">dotnet test --filter · opt-in format · vulnerable check</text>
+    <rect x="1180" y="700" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="1196" y="724" font-weight="700" fill="#2c6e80">Python (uv)</text>
+    <text x="1196" y="744" font-size="12" fill="#555">toolchain detected via uv · pytest per workspace</text>
+    <text x="1196" y="762" font-size="12" fill="#555">fail-open when not configured</text>
+    <rect x="55" y="800" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="71" y="824" font-weight="700" fill="#2c6e80">Go</text>
+    <text x="71" y="844" font-size="12" fill="#555">runners/go.mjs — gofmt -l · go vet (added lines)</text>
+    <text x="71" y="862" font-size="12" fill="#555">tests per changed package · -race (full) · golangci opt-in</text>
+    <rect x="430" y="800" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="446" y="824" font-weight="700" fill="#2c6e80">Rust</text>
+    <text x="446" y="844" font-size="12" fill="#555">runners/rust.mjs — cargo fmt --check · clippy</text>
+    <text x="446" y="862" font-size="12" fill="#555">tests per manifest · --all-features + audit (full)</text>
+    <rect x="805" y="800" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="821" y="824" font-weight="700" fill="#2c6e80">C++</text>
+    <text x="821" y="844" font-size="12" fill="#555">runners/cpp.mjs — clang-format · cmake build</text>
+    <text x="821" y="862" font-size="12" fill="#555">CTest · clang-tidy opt-in · ASan/UBSan preset (full)</text>
+    <rect x="1180" y="800" width="350" height="88" rx="9" fill="#ffffff" stroke="#4a90a4" stroke-width="1.3"/>
+    <text x="1196" y="824" font-weight="700" fill="#2c6e80">Java</text>
+    <text x="1196" y="844" font-size="12" fill="#555">runners/java.mjs — wrapper first (./mvnw/./gradlew)</text>
+    <text x="1196" y="862" font-size="12" fill="#555">spotless/checkstyle/pmd/spotbugs opt-in · modules -pl</text>
+  </g>
+  <text x="780" y="940" text-anchor="middle" font-size="13.5" fill="#444">Same engine, same gates, same evidence in every host and stack · auxiliary tools: docker · firebase · osv-scanner · lizard · rtk · graphify</text>
+  <text x="780" y="960" text-anchor="middle" font-size="12" fill="#888">missing tool = open warning (unmeasured, never silent pass) · docs: docs/harness/INDEX.md</text>
+</svg>
